@@ -1,0 +1,13 @@
+{
+  "AssemblyName": "CloseTheGap.dll",
+  "Author": "Talarys",
+  "DisplayName": "Close the Gap",
+  "EntryMethod": "CloseTheGap.Main.Load",
+  "GameVersion": "2.7.0",
+  "Id": "CloseTheGap",
+  "ManagerVersion": "0.23.0",
+  "Requirements": [
+    "ModMenu-1.2.5"
+  ],
+  "Version": "1.0.0"
+}
