@@ -9,7 +9,7 @@ This file is for maintainers and is not needed inside the mod archive.
 3. Add your project URLs to `CloseTheGap/Info.json`:
    ```json
    "HomePage": "https://www.nexusmods.com/pathfinderwrathoftherighteous/mods/XXXX",
-   "Repository": "https://raw.githubusercontent.com/YOUR_USER/CloseTheGap/main/Repository.json"
+   "Repository": "https://raw.githubusercontent.com/talarys/CloseTheGap/main/Repository.json"
    ```
    `Repository` is used by Unity Mod Manager for update checks.
 4. Update `Repository.json` so the release `Version` matches `Info.json`.
