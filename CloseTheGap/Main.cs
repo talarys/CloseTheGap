@@ -29,7 +29,16 @@ namespace CloseTheGap
 #if DEBUG
             modEntry.OnUnload = OnUnload;
 #endif
-            harmony.PatchAll();
+            try
+            {
+                harmony.PatchAll();
+            }
+            catch (Exception ex)
+            {
+                modEntry.Logger.LogException(ex);
+                modEntry.Logger.Error("Close the Gap failed to apply its patches; the game may have changed.");
+                return false;
+            }
             modEntry.Logger.Log($"Close the Gap {modEntry.Info.Version} loaded");
             return true;
         }
@@ -85,7 +94,7 @@ namespace CloseTheGap
             // closing the distance so that a mount can reach the target.
             if (UsesRangedWeapon(command, executor)) return;
 
-            if (Main.Settings != null && Main.Settings.OnlyMountedCharacters)
+            if (Main.Settings.OnlyMountedCharacters)
             {
                 bool isPartOfMountedPair = executor.GetSaddledUnit() != null || executor.SaddledPart != null;
                 if (!isPartOfMountedPair) return;
@@ -95,7 +104,7 @@ namespace CloseTheGap
             var targetView = target.View;
             if (executorView == null || targetView == null) return;
 
-            int setting = Main.Settings != null ? Main.Settings.ApproachDistance : 5;
+            int setting = Main.Settings.ApproachDistance;
             float bodyRadius = executorView.Corpulence + targetView.Corpulence;
             float requestedDistance = setting.Feet().Meters;
             float closestAllowed = (float)Math.Max(bodyRadius, requestedDistance);
@@ -166,7 +175,7 @@ namespace CloseTheGap
         [HarmonyPostfix]
         static void Postfix(UnitUseAbility __instance)
         {
-            if (!Main.Enabled || Main.Settings == null || !Main.Settings.MountAttacksWithAbilities) return;
+            if (!Main.Enabled || !Main.Settings.MountAttacksWithAbilities) return;
 
             var ability = __instance.Ability;
             if (ability?.Blueprint == null || ability.Range != AbilityRange.Weapon) return;
